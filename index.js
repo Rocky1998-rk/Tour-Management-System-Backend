@@ -13,12 +13,10 @@ import bookingRoute from './Routes/booking.js';
 
 
 dotenv.config({ quiet: true })
+
 const app = express()
 const port = process.env.PORT || 8000
-const corsOptions = {
-    origin:true,
-    credentials:true
-}
+const corsOptions = { origin:true, credentials:true }
 
 
 // Database Connection
@@ -39,7 +37,13 @@ const connectDB = async () => {
 
 // Middleware
 app.use(express.json())
-app.use(cors(corsOptions))
+app.use(cors({
+     origin:"https://tour-management-system-sepia.vercel.app",
+     credentials:true,
+      methods:["GET","POST","PUT","PATCH","DELETE"],
+      exposedHeaders:["Authorization"],
+      corsOptions
+}))
 app.use(cookieParser())
 app.use('/api/v1/tours', tourRoute)
 app.use('/api/v1/users', userRoute)
