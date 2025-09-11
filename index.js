@@ -16,35 +16,32 @@ dotenv.config({ quiet: true })
 
 const app = express()
 const port = process.env.PORT || 8000
-const corsOptions = { origin:true, credentials:true }
-
 
 // Database Connection
 const connectDB = async () => {
     try {
-        await mongoose.connect(process.env.MONGO_URI, {
-            // useNewUrlParser:true,
-            // useUnifiedTopology:true
-        })
-
-        console.log("MongoDB database connected")
+        await mongoose.connect(process.env.MONGO_URI)
+         console.log("MongoDB database connected")
         
     } catch (err) {
-        console.log("MongoDB database connection failed")
+        console.log("MongoDB database connection failed", err.message)
     }
 }
 
 
 // Middleware
 app.use(express.json())
+
 app.use(cors({
      origin:"https://tour-management-system-sepia.vercel.app",
      credentials:true,
-      methods:["GET","POST","PUT","PATCH","DELETE"],
-      exposedHeaders:["Authorization"],
-      corsOptions
+     methods:["GET","POST","PUT","PATCH","DELETE"],
+     exposedHeaders:["Authorization"],
+     
 }))
+
 app.use(cookieParser())
+
 app.use('/api/v1/tours', tourRoute)
 app.use('/api/v1/users', userRoute)
 app.use('/api/v1/auth', authRoute)
