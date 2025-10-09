@@ -33,7 +33,7 @@ const connectDB = async () => {
 app.use(express.json())
 
 app.use(cors({
-     origin:"https://tour-management-system-sepia.vercel.app",
+     origin:["https://tour-management-system-sepia.vercel.app", "http://localhost:3000", "http://localhost:4000"],
      credentials:true,
      methods:["GET","POST","PUT","PATCH","DELETE"],
      exposedHeaders:["Authorization"],
